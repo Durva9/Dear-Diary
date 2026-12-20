@@ -1,6 +1,7 @@
 
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { createClient } from "@/utils/supabase/server";
 import { updateProfile, logout } from "./actions";
 
@@ -14,6 +15,8 @@ type SettingsPageProps = {
 export default async function SettingsPage({
   searchParams,
 }: SettingsPageProps) {
+  await connection();
+
   const params = await searchParams;
   const supabase = await createClient();
 

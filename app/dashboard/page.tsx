@@ -1,7 +1,10 @@
 
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
+import { Suspense } from "react";
 import { createClient } from "@/utils/supabase/server";
+
+export const instant = false;
 
 const navigation = [
   { label: "Home", href: "/dashboard", icon: "⌂" },
@@ -15,7 +18,17 @@ const navigation = [
   { label: "Settings", href: "/settings", icon: "⚙" },
 ];
 
-export default async function DashboardPage() {
+export default function DashboardPage() {
+  return (
+    <Suspense
+      fallback={<div className="min-h-screen bg-[#F8F1DF]" />}
+    >
+      <DashboardContent />
+    </Suspense>
+  );
+}
+
+async function DashboardContent() {
   await connection();
 
   const supabase = await createClient();
